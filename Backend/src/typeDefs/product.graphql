@@ -1,0 +1,31 @@
+type Product {
+  id: ID!
+  name: String!
+  description: String
+  price: Float!
+  stock: Int!
+  imageUrl: String
+  category: String
+  createdAt: String!
+  updatedAt: String!
+}
+
+input ProductInput {
+  name: String!
+  description: String
+  price: Float!
+  stock: Int
+  imageUrl: String
+  category: String
+}
+
+type Query {
+  products: [Product!]!
+  product(id: ID!): Product
+}
+
+type Mutation {
+  createProduct(data: ProductInput!): Product! @auth(requires: ADMIN)
+  updateProduct(id: ID!, data: ProductInput!): Product! @auth(requires: ADMIN)
+  deleteProduct(id: ID!): Boolean! @auth(requires: ADMIN)
+}

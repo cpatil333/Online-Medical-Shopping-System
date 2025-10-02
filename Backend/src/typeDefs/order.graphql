@@ -1,0 +1,41 @@
+type Order {
+  id: ID!
+  user: User!
+  totalAmount: Float!
+  status: OrderStatus!
+  createdAt: String!
+  orderItems: [OrderItem!]!
+}
+
+type OrderItem {
+  id: ID!
+  product: Product!
+  quantity: Int!
+  price: Float!
+}
+
+enum OrderStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  CANCELLED
+}
+
+input OrderItemInput {
+  productId: ID!
+  quantity: Int!
+}
+
+input CreateOrderInput {
+  items: [OrderItemInput!]!
+}
+
+type Query {
+  orders: [Order!]! @auth(requires: ADMIN)
+  myOrders: [Order!]! @auth(requires: USER)
+}
+
+type Mutation {
+  createOrder(data: CreateOrderInput!): Order!
+  updateOrderStatus(orderId: ID!, status: OrderStatus!): Order! @auth(requires: ADMIN)
+}

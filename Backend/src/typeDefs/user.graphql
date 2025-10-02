@@ -1,0 +1,45 @@
+
+
+enum Role {
+  USER
+  ADMIN
+  DOCTOR
+}
+
+type User {
+  id: ID!
+  fullName: String!
+  email: String!
+  role: Role!
+  dateJoined: String!
+  orders: [Order!]
+  cart: Cart
+  prescriptions: [Prescription!]
+}
+
+type AuthPayload {
+  token: String!
+  user: User!
+}
+
+input RegisterInput {
+  fullName: String!
+  email: String!
+  password: String!
+  role: Role
+}
+
+input LoginInput {
+  email: String!
+  password: String!
+}
+
+type Query {
+  me: User
+  users: [User!]! @auth(requires: ADMIN)
+}
+
+type Mutation {
+  register(data: RegisterInput!): AuthPayload!
+  login(data: LoginInput!): AuthPayload!
+}

@@ -1,0 +1,27 @@
+type Cart {
+  id: ID!
+  user: User!
+  items: [CartItem!]!
+  createdAt: String!
+}
+
+type CartItem {
+  id: ID!
+  product: Product!
+  quantity: Int!
+}
+
+input AddToCartInput {
+  productId: ID!
+  quantity: Int!
+}
+
+type Query {
+  myCart: Cart! @auth(requires: USER)
+}
+
+type Mutation {
+  addToCart(data: AddToCartInput!): Cart!
+  removeFromCart(productId: ID!): Cart!
+  clearCart: Boolean!
+}

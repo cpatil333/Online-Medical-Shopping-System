@@ -1,0 +1,5 @@
+type Prescription {
+  id: ID!
+  imageUrl: String!
+  uploadedAt: String!
+}
