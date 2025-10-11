@@ -1,0 +1,20 @@
+type CartItem {
+  id: ID!
+  cartId: Int!
+  productId: Int!
+  quantity: Int!
+}
+
+input CartItemInput {
+  cartId: Int!
+  productId: Int!
+  quantity: Int!
+}
+
+type Query {
+  cartItems: CartItem! @auth(requires: USER)
+}
+
+type Mutation {
+  addToCartItem(data: CartItemInput!): CartItem!
+}

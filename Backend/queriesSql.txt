@@ -1,0 +1,71 @@
+mutation($data: RegisterInput!){
+  register(data: $data) {
+    token
+    user {
+      id
+      fullName
+      email
+      role
+    }
+  }
+}
+
+{
+  "data": {
+    "fullName": "Admin User",
+    "email": "admin@example.com",
+    "password": "Password123",
+    "role": "ADMIN",
+  }
+}
+
+mutation ($data: ProductInput!) {
+  createProduct(data: $data) {
+    id
+    name
+    description
+    price
+    stock
+    imageUrl
+    category
+  }
+}
+
+{
+  "data": {
+    "name": "Paracetamol 500mg",
+    "description": "Pain reliever and fever reducer",
+    "price": 2.5,
+    "stock": 200,
+    "imageUrl": "paracetamol.jpg",
+    "category": "Pain Relief"
+  }
+}
+
+mutation($data: AddToCartInput!){
+  addToCart(data: $data) {
+    id
+    userId
+  }
+}
+{
+  "data": {
+    "userId": 2
+  }
+}
+
+mutation($data: CartItemInput!){
+  addToCartItem(data: $data) {
+    id
+    productId
+    quantity
+  }
+}
+
+{
+  "data": {
+    "cartId": 1, 
+    "productId": 1, 
+    "quantity": 2
+  }
+}

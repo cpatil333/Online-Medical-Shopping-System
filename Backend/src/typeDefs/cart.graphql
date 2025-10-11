@@ -1,19 +1,13 @@
 type Cart {
   id: ID!
+  userId: Int!
   user: User!
   items: [CartItem!]!
   createdAt: String!
 }
 
-type CartItem {
-  id: ID!
-  product: Product!
-  quantity: Int!
-}
-
 input AddToCartInput {
-  productId: ID!
-  quantity: Int!
+  userId: Int!
 }
 
 type Query {
